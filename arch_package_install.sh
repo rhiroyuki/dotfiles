@@ -74,7 +74,8 @@ sudo pacman -S --noconfirm \
                python-pip \
                python-pipx \
                tree-sitter-cli \
-               lm_sensors
+               lm_sensors \
+               wireguard-tools
 
 if ! command -v yay >/dev/null 2>&1; then
   yay_build_dir=$(mktemp -d)
