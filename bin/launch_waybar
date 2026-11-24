@@ -159,8 +159,14 @@ while true; do
 
   # Wake on whichever happens first: waybar exits (crash, or watchdog
   # killed a mis-rendered bar), or a config file changes. The watchdog is
-  # intentionally not waited on directly so its normal exit does not wake us.
-  wait -n "$wb" "$iw"
+  # intentionally not watched so its normal exit does not wake us.
+  # Polled rather than `wait -n "$wb" "$iw"`: when waybar died instantly
+  # (e.g. a missing shared library), bash had sometimes already reaped it,
+  # and `wait -n` then blocked on inotifywait alone - leaving no bar until
+  # a config edit.
+  while kill -0 "$wb" 2>/dev/null && kill -0 "$iw" 2>/dev/null; do
+    sleep 1
+  done
 
   [[ -n "$rw" ]] && { kill "$rw" 2>/dev/null; wait "$rw" 2>/dev/null; }
 
