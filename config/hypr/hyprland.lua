@@ -212,6 +212,9 @@ hl.bind("ALT + CTRL + F",
     { description = "Clipboard history" })
 hl.bind("ALT + SHIFT + slash", hl.dsp.exec_cmd(home .. "/dotfiles/bin/session-keybindings"),
     { description = "Show keybindings" })
+hl.bind("SUPER + K",
+    hl.dsp.exec_cmd([[pkill -f "^[.]venv/bin/python keyviz" || (cd ]] .. home .. [[/Homespace/corne_keyboard && exec .venv/bin/python keyviz.py --topmost)]]),
+    { description = "Toggle Corne keypress visualizer" })
 
 ---- Window management ----
 
