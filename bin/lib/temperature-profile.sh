@@ -2,10 +2,10 @@
 # vim: set ft=sh:
 #
 # Single source of the day/night colour-temperature schedule (issue 0013).
-# Canonical values are Hyprland's: commit
-# 0049973 ("raise night temperature to 4200K") is evidence the Hyprland
-# schedule is current intent, while the Sway script had drifted to 3300K at
-# night under a comment falsely claiming it mirrored this table.
+# Every entry is currently neutral (6500K, gamma 1.0): blue-light-filtering
+# glasses make a software filter redundant, and stacking both (plus the old
+# 0.85 night gamma) visibly crushed contrast. The hour boundaries are kept so
+# a filter can be reintroduced by editing kelvin/gamma alone.
 #
 # Each entry is "hour:kelvin:gamma:label". hour is the local hour (0-23) at
 # which the entry takes effect; the schedule wraps around midnight, so the
@@ -29,10 +29,10 @@
 # overrides `date +%-H` (see profile_current_hour).
 
 TEMPERATURE_PROFILE=(
-  "6:6500:1.0:Morning/startup — no filter until work begins"
-  "9:5100:1.0:Work hours — mild filter for bright room"
-  "17:4200:1.0:After work — gradual warmth as ambient light drops"
-  "20:4200:0.85:Night — strong filter for wind-down"
+  "6:6500:1.0:Morning — no filter (blue-light glasses do the filtering)"
+  "9:6500:1.0:Work hours — no filter"
+  "17:6500:1.0:After work — no filter"
+  "20:6500:1.0:Night — no filter; a gamma < 1.0 here washed out contrast"
 )
 
 # profile_current_hour - the hour to schedule for: PROFILE_HOUR if set

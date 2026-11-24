@@ -2,8 +2,8 @@
 # vim: set ft=sh:
 #
 # Fixture-based check for bin/lib/temperature-profile.sh (issue 0013):
-# every boundary hour, including the
-# midnight wrap, resolves to the canonical Hyprland values, and both
+# every boundary hour, including the midnight wrap, resolves to the
+# canonical values (no filter: blue-light glasses do the filtering), and both
 # consumers (config/sway/bin/temperature-schedule and the generated
 # config/hypr/hyprsunset.conf) agree for the same hour. Runs without a real
 # backend -- PROFILE_HOUR forces the hour, GAMMA_STATE_FILE and a stubbed
@@ -33,18 +33,18 @@ check() {
 
 check "hour 6 (boundary)"  "$(profile_temp_for_hour 6)"  "6500"
 check "hour 8 (before 9)"  "$(profile_temp_for_hour 8)"  "6500"
-check "hour 9 (boundary)"  "$(profile_temp_for_hour 9)"  "5100"
-check "hour 16 (before 17)" "$(profile_temp_for_hour 16)" "5100"
-check "hour 17 (boundary)" "$(profile_temp_for_hour 17)" "4200"
-check "hour 19 (before 20)" "$(profile_temp_for_hour 19)" "4200"
-check "hour 20 (boundary)" "$(profile_temp_for_hour 20)" "4200"
-check "hour 23 (late night)" "$(profile_temp_for_hour 23)" "4200"
-check "hour 0 (midnight wrap)" "$(profile_temp_for_hour 0)" "4200"
-check "hour 5 (before morning)" "$(profile_temp_for_hour 5)" "4200"
+check "hour 9 (boundary)"  "$(profile_temp_for_hour 9)"  "6500"
+check "hour 16 (before 17)" "$(profile_temp_for_hour 16)" "6500"
+check "hour 17 (boundary)" "$(profile_temp_for_hour 17)" "6500"
+check "hour 19 (before 20)" "$(profile_temp_for_hour 19)" "6500"
+check "hour 20 (boundary)" "$(profile_temp_for_hour 20)" "6500"
+check "hour 23 (late night)" "$(profile_temp_for_hour 23)" "6500"
+check "hour 0 (midnight wrap)" "$(profile_temp_for_hour 0)" "6500"
+check "hour 5 (before morning)" "$(profile_temp_for_hour 5)" "6500"
 
 check "gamma at hour 17 (day)" "$(profile_gamma_for_hour 17)" "1.0"
-check "gamma at hour 20 (night)" "$(profile_gamma_for_hour 20)" "0.85"
-check "gamma at hour 2 (midnight wrap)" "$(profile_gamma_for_hour 2)" "0.85"
+check "gamma at hour 20 (night)" "$(profile_gamma_for_hour 20)" "1.0"
+check "gamma at hour 2 (midnight wrap)" "$(profile_gamma_for_hour 2)" "1.0"
 
 # --- both consumers agree for the same (forced) hour ---
 
@@ -74,7 +74,7 @@ PATH="$stub_dir:$PATH" GAMMA_STATE_FILE="$state_file" PROFILE_HOUR=20 \
   bash "$repo_root/config/sway/bin/temperature-schedule" >/dev/null
 
 applied="$(awk '{print $3}' "$hyprctl_log" | tail -n1)"
-check "sway schedule at hour 20 applies profile temp via bin/gamma" "$applied" "4200"
+check "sway schedule at hour 20 applies profile temp via bin/gamma" "$applied" "6500"
 
 # The installed helper is a symlink under ~/.config. It must resolve the
 # physical repository path before sourcing the shared profile.
@@ -85,12 +85,12 @@ PATH="$stub_dir:$PATH" GAMMA_STATE_FILE="$state_file" PROFILE_HOUR=20 \
   HYPRCTL_LOG="$hyprctl_log" \
   bash "$installed_root/.config/sway/bin/temperature-schedule" >/dev/null
 applied="$(awk '{print $3}' "$hyprctl_log" | tail -n1)"
-check "installed symlink resolves repository profile" "$applied" "4200"
+check "installed symlink resolves repository profile" "$applied" "6500"
 
 # Generated hyprsunset.conf must carry the same 20:00 value.
 hypr_temp="$(awk '/time = 20:00/{f=1} f && /temperature/{print $3; exit}' \
   "$repo_root/config/hypr/hyprsunset.conf")"
-check "hyprsunset.conf 20:00 matches profile table" "$hypr_temp" "4200"
+check "hyprsunset.conf 20:00 matches profile table" "$hypr_temp" "6500"
 
 if [[ "$fail" -ne 0 ]]; then
   echo "temperature profile check: FAILED"

@@ -233,7 +233,11 @@ D-Bus (`busctl`).
   4200K while `config/sway/bin/temperature-schedule` had 20:00 → 3300K under
   a comment falsely claiming it mirrored the Hyprland file. The Hyprland
   values (4200K at night) were kept as canonical, per commit 0049973 ("raise
-  night temperature to 4200K") — the Sway script was the stale copy. The
+  night temperature to 4200K") — the Sway script was the stale copy. Every
+  entry has since been set to neutral (6500K, gamma 1.0): blue-light glasses
+  do the filtering, and the stacked filter plus 0.85 night gamma crushed
+  contrast. The hour boundaries remain so a filter can be restored by
+  editing kelvin/gamma only. The
   hour used for lookups is injectable via `PROFILE_HOUR` for testing.
 - `config/sway/bin/temperature-schedule` sources that table and applies the
   current hour's temperature via `bin/gamma temp` (no longer calling
