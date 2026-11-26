@@ -29,7 +29,7 @@ There is no build step. `bin/check` is the lightweight validation entry point:
 it checks shell/Lua syntax, parses JSONC, runs ShellCheck when installed, and
 executes fixture-based regression checks for gamma, temperature scheduling,
 keybindings, installer ownership, float-window rules, keyd, FZF integration,
-and NVIDIA initramfs setup. Run it after changes.
+the Waybar CPU module, and NVIDIA initramfs setup. Run it after changes.
 
 ## How installation works
 

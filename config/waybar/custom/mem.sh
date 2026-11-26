@@ -32,4 +32,5 @@ done
 
 top_proc=$(ps -eo rss,pid,comm --sort=-rss | awk 'NR>=2 && NR<=4 {rss=$1; pid=$2; $1=""; $2=""; sub(/^[[:space:]]+/, ""); printf "%s (PID %s): %.1f MiB\n", $0, pid, rss/1024}')
 
-emit "Mem: ${mem_used_gib}/${mem_total_gib}GiB ${sparkline_out}" "$top_proc"
+emit "Mem: ${mem_used_gib}/${mem_total_gib}GiB" "${sparkline_out}
+${top_proc}"

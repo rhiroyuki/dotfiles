@@ -26,10 +26,11 @@ done < <(awk '
   $1 ~ /^cpu([0-9]*)$/ {
     total=0; active=0
     for (i=2;i<=8;i++) { d=$i-old[$1,i]; total+=d; if (i != 5 && i != 6) active+=d }
-    printf "%s %d\n", $1, total > 0 ? active*100/total : 0
+    printf "%s %d\n", $1, (total > 0 ? active*100/total : 0)
   }
 ' <(printf '%s\n' "$stats1") <(printf '%s\n' "$stats2"))
 
 top_procs=$(ps -eo pcpu,pid,comm --sort=-pcpu | awk 'NR>=2 && NR<=4 {cpu=$1; pid=$2; $1=""; $2=""; sub(/^[[:space:]]+/, ""); printf "%s (PID %s): %s%%\n", $0, pid, cpu}')
 
-emit "CPU: ${overall}% ${sparkline_out}" "$top_procs"
+emit "CPU: ${overall}%" "${sparkline_out}
+${top_procs}"
