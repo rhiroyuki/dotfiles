@@ -41,6 +41,7 @@ echo "Running fixture checks..."
 "$fixture_dir/check-fzf-integration.sh"
 "$fixture_dir/check-waybar-cpu.sh"
 "$fixture_dir/check-nvidia-early-modules.sh"
+"$fixture_dir/check-herdr-app-theme.sh"
 
 if command -v luac >/dev/null 2>&1; then
   echo "Checking Lua syntax..."

@@ -59,6 +59,8 @@ main () {
 
   source "$DOTFILES_DIR/install/install_keyd_service.sh"
 
+  source "$DOTFILES_DIR/install/setup_herdr_app_theme.sh"
+
   # Run the remaining Arch-specific steps when on Arch, or when explicitly
   # asked. Everything else Arch used to hand-pick (nvim/sway/rofi configs,
   # tmux.conf, aliases, XCompose, zshrc) is already covered above.
